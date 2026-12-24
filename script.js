@@ -196,16 +196,28 @@ function formatDayDate(dayIndex) {
   });
 }
 
-function shuffleArray(arr) {
+const SCHEDULE_SEED = 20261225;
+
+function createSeededRandom(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleArray(arr, rng) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
-function generatePhotoOrder(total, minGap) {
+function generatePhotoOrder(total, minGap, rng) {
   for (let attempt = 0; attempt < 200; attempt++) {
     const pool = Array.from({ length: total }, (_, i) => i + 1);
     const order = [];
@@ -222,48 +234,59 @@ function generatePhotoOrder(total, minGap) {
         }
         candidates = far;
       }
-      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      const picked = candidates[Math.floor(rng() * candidates.length)];
       order.push(picked);
       pool.splice(pool.indexOf(picked), 1);
     }
 
     if (ok) return order;
   }
-  return shuffleArray(Array.from({ length: total }, (_, i) => i + 1));
+  return shuffleArray(Array.from({ length: total }, (_, i) => i + 1), rng);
 }
 
-function createInitialState() {
-  const photos = generatePhotoOrder(CONFIG.TOTAL_PHOTOS, CONFIG.MIN_PHOTO_GAP);
-  const songs = shuffleArray(Array.from({ length: CONFIG.TOTAL_SONGS }, (_, i) => i + 1));
+function createDeterministicSchedule() {
+  const rng = createSeededRandom(SCHEDULE_SEED);
+  const photos = generatePhotoOrder(CONFIG.TOTAL_PHOTOS, CONFIG.MIN_PHOTO_GAP, rng);
+  const songs = shuffleArray(Array.from({ length: CONFIG.TOTAL_SONGS }, (_, i) => i + 1), rng);
 
-  const schedule = photos.map((photoId, idx) => ({
+  return photos.map((photoId, idx) => ({
     dayIndex: idx,
     photoId,
     songId: songs[idx % songs.length],
     opened: false,
     openedAt: null
   }));
-
-  return { schedule };
 }
 
 function loadState() {
+  const schedule = createDeterministicSchedule();
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.STATE);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.schedule) && parsed.schedule.length === CONFIG.TOTAL_PHOTOS) {
-        return parsed;
+      if (parsed && typeof parsed.openedMap === "object" && parsed.openedMap !== null) {
+        schedule.forEach((entry) => {
+          if (parsed.openedMap[entry.dayIndex]) {
+            entry.opened = true;
+            entry.openedAt = parsed.openedMap[entry.dayIndex];
+          }
+        });
       }
     }
   } catch (_) {}
-  const fresh = createInitialState();
-  saveState(fresh);
-  return fresh;
+  return { schedule };
 }
 
 function saveState(st) {
-  localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(st));
+  const openedMap = {};
+  st.schedule.forEach((entry) => {
+    if (entry.opened) {
+      openedMap[entry.dayIndex] = entry.openedAt || Date.now();
+    }
+  });
+  try {
+    localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify({ openedMap }));
+  } catch (_) {}
 }
 
 let state = loadState();
