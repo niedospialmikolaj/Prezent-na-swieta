@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FCF9F7" />
+  <title>Dla Ciebie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="tabby-pattern" aria-hidden="true"></div>
+
+  <!-- Subtelne piwonie w rogach ekranu -->
+  <svg class="peony-decor peony-top-right" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 110 C95 75, 125 48, 150 62 C172 74, 152 108, 110 110 Z" />
+      <path d="M110 110 C138 82, 178 96, 172 126 C166 154, 128 144, 110 110 Z" />
+      <path d="M110 110 C130 142, 112 178, 84 168 C60 160, 74 126, 110 110 Z" />
+      <path d="M110 110 C76 126, 46 106, 56 80 C66 56, 98 76, 110 110 Z" />
+      <path d="M110 110 C82 88, 74 52, 102 44 C126 38, 128 76, 110 110 Z" />
+      <path d="M110 110 C148 112, 178 144, 154 166 C134 184, 108 152, 110 110 Z" />
+      <path d="M110 110 C94 148, 56 154, 48 128 C40 104, 78 96, 110 110 Z" />
+      <circle cx="110" cy="110" r="14" stroke-dasharray="3 4" />
+      <circle cx="110" cy="110" r="6" />
+      <path d="M150 156 C168 172, 186 186, 204 206" />
+      <path d="M168 172 C188 164, 202 172, 198 186 C188 188, 174 182, 168 172 Z" />
+    </g>
+  </svg>
+
+  <svg class="peony-decor peony-bottom-left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 110 C95 75, 125 48, 150 62 C172 74, 152 108, 110 110 Z" />
+      <path d="M110 110 C138 82, 178 96, 172 126 C166 154, 128 144, 110 110 Z" />
+      <path d="M110 110 C130 142, 112 178, 84 168 C60 160, 74 126, 110 110 Z" />
+      <path d="M110 110 C76 126, 46 106, 56 80 C66 56, 98 76, 110 110 Z" />
+      <path d="M110 110 C82 88, 74 52, 102 44 C126 38, 128 76, 110 110 Z" />
+      <path d="M110 110 C148 112, 178 144, 154 166 C134 184, 108 152, 110 110 Z" />
+      <path d="M110 110 C94 148, 56 154, 48 128 C40 104, 78 96, 110 110 Z" />
+      <circle cx="110" cy="110" r="14" stroke-dasharray="3 4" />
+      <circle cx="110" cy="110" r="6" />
+      <path d="M70 156 C52 172, 34 186, 16 206" />
+      <path d="M52 172 C32 164, 18 172, 22 186 C32 188, 46 182, 52 172 Z" />
+    </g>
+  </svg>
+
+  <!-- EKRAN 1: JEDNORAZOWE HASŁO -->
+  <main id="lock-screen" class="screen hidden">
+    <div class="lock-card">
+      <div class="monogram" aria-hidden="true">✿</div>
+      <h1 class="serif-title">Dla Ciebie</h1>
+      <p class="subtitle">Wpisz hasło, aby otworzyć swój album.<br />To urządzenie zostanie zapamiętane.</p>
+
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <input
+          id="password-input"
+          type="password"
+          placeholder="Hasło"
+          aria-label="Hasło"
+          required
+        />
+        <button type="submit" class="primary-btn">Wejdź</button>
+      </form>
+
+      <p id="lock-error" class="lock-error" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- EKRAN 2: JEDNORAZOWE ŻYCZENIA ŚWIĄTECZNE -->
+  <section id="wishes-screen" class="screen hidden">
+    <div class="wishes-card">
+      <span class="eyebrow">25 GRUDNIA</span>
+      <div class="monogram wishes-monogram" aria-hidden="true">✦</div>
+      <h1 id="wishes-title" class="serif-title">Wesołych Świąt</h1>
+      <p id="wishes-body" class="wishes-body"></p>
+      <button id="wishes-continue-btn" class="primary-btn wishes-btn" type="button">Przejdź do albumu</button>
+    </div>
+  </section>
+
+  <!-- EKRAN 3: MENU GŁÓWNE -->
+  <section id="menu-screen" class="screen hidden">
+    <header class="top-bar">
+      <span id="menu-progress" class="pill-label">0 / 51</span>
+      <button id="open-archive-btn" class="ghost-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Archiwum</span>
+        <span id="archive-badge" class="archive-badge hidden">0</span>
+      </button>
+    </header>
+
+    <!-- Widok aktywny: kliknięcie odkrywa dzisiejsze zdjęcie -->
+    <div id="menu-ready" class="menu-center clickable-zone" role="button" tabindex="0" aria-label="Dotknij, aby odkryć dzisiejsze zdjęcie">
+      <span id="ready-eyebrow" class="eyebrow">DZIEŃ 1 Z 51</span>
+      <div class="aura-ring" aria-hidden="true">
+        <div class="aura-inner">
+          <span class="aura-symbol">✿</span>
+        </div>
+      </div>
+      <h1 class="serif-title menu-title">Gotowe do odkrycia</h1>
+      <p class="tap-hint">Dotknij ekranu, aby zobaczyć</p>
+    </div>
+
+    <!-- Widok zablokowany: licznik do północy (00:00) -->
+    <div id="menu-locked" class="menu-center hidden">
+      <span id="locked-eyebrow" class="eyebrow">KOLEJNE WSPOMNIENIE ZA</span>
+      <div id="countdown" class="countdown" aria-live="polite">00:00:00</div>
+      <p id="locked-note" class="locked-note">Dzisiejsza chwila została już odkryta.<br />Możesz wrócić do niej w archiwum.</p>
+      <button id="locked-archive-btn" class="secondary-btn" type="button">Otwórz archiwum</button>
+    </div>
+
+    <!-- Widok po zakończeniu 51 dni -->
+    <div id="menu-finished" class="menu-center hidden">
+      <span id="finished-eyebrow" class="eyebrow">WSZYSTKIE ODKRYTE</span>
+      <h1 id="finished-title" class="serif-title menu-title">Pełna kolekcja</h1>
+      <p id="finished-note" class="locked-note">Odkryłaś już wszystkie 51 wspomnień.<br />Wszystkie czekają na Ciebie w archiwum.</p>
+      <button id="finished-archive-btn" class="secondary-btn" type="button">Przejdź do archiwum</button>
+    </div>
+
+    <!-- Licznik do Walentynek (14 lutego) -->
+    <footer class="valentines-bar">
+      <div class="valentines-pill" aria-live="polite">
+        <span class="valentines-heart" aria-hidden="true">♥</span>
+        <span id="valentines-countdown">Do Walentynek: ...</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- EKRAN 4: PODGLĄD ZDJĘCIA I PODPISU -->
+  <section id="viewer-screen" class="screen hidden">
+    <header class="top-bar">
+      <button id="viewer-back-btn" class="ghost-btn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        <span id="viewer-back-label">Menu</span>
+      </button>
+
+      <span id="viewer-meta" class="meta-date"></span>
+
+      <button id="audio-toggle-btn" class="icon-btn" type="button" aria-label="Włącz lub wycisz muzykę">
+        <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="viewer-body">
+      <figure class="photo-card">
+        <div class="photo-frame">
+          <img id="viewer-img" src="" alt="Wspomnienie" />
+        </div>
+        <figcaption id="viewer-caption" class="photo-caption"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EKRAN 5: ARCHIWUM ODKRYTYCH I ZALEGŁYCH ZDJĘĆ -->
+  <section id="archive-screen" class="screen hidden">
+    <header class="top-bar">
+      <button id="archive-back-btn" class="ghost-btn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>Wróć</span>
+      </button>
+      <h2 class="serif-header">Archiwum</h2>
+      <span id="archive-count" class="pill-label">0 / 51</span>
+    </header>
+
+    <div class="archive-content">
+      <p id="archive-empty" class="empty-state hidden">
+        Nie odkryłaś jeszcze żadnego zdjęcia.<br />Wróć do menu, aby zobaczyć pierwsze wspomnienie.
+      </p>
+      <div id="archive-grid" class="archive-grid"></div>
+    </div>
+  </section>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
